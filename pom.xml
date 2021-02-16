@@ -13,9 +13,9 @@
 
     <scm>
         <tag>HEAD</tag>
-        <url>https://github.com/anskaffelser/vefa-validator</url>
-        <connection>scm:git:https://github.com/anskaffelser/vefa-validator.git</connection>
-        <developerConnection>scm:git:git@github.com:anskaffelser/vefa-validator.git</developerConnection>
+        <url>https://github.com/expertsystems/validator</url>
+        <connection>scm:git:git@github.com:expertsystems/validator.git</connection>
+        <developerConnection>scm:git:git@github.com:expertsystems/validator.git</developerConnection>
     </scm>
 
     <issueManagement>
@@ -228,6 +228,20 @@
                     <encoding>${java.encoding}</encoding>
                 </configuration>
             </plugin>
+            <!-- Allow build promotion -->
+            <plugin>
+                <groupId>se.jiderhamn</groupId>
+                <artifactId>promote-maven-plugin</artifactId>
+                <version>2.0.0</version>
+                <!-- Automatically execute promote:make-promotable after each snapshot build -->
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>make-promotable</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
         <pluginManagement>
             <plugins>
@@ -308,19 +322,19 @@
                         <artifactId>maven-release-plugin</artifactId>
                         <version>2.5.2</version>
                     </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-gpg-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>sign-artifacts</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>sign</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
+<!--                    <plugin>-->
+<!--                        <groupId>org.apache.maven.plugins</groupId>-->
+<!--                        <artifactId>maven-gpg-plugin</artifactId>-->
+<!--                        <executions>-->
+<!--                            <execution>-->
+<!--                                <id>sign-artifacts</id>-->
+<!--                                <phase>verify</phase>-->
+<!--                                <goals>-->
+<!--                                    <goal>sign</goal>-->
+<!--                                </goals>-->
+<!--                            </execution>-->
+<!--                        </executions>-->
+<!--                    </plugin>-->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
@@ -344,14 +358,18 @@
     </profiles>
 
     <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
         <repository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+            <id>es-releases</id>
+            <name>Expert Systems Release Repository</name>
+            <url>https://app1.dev.invoiceportal.net/nexus/content/repositories/releases</url>
+            <layout>default</layout>
         </repository>
+        <snapshotRepository>
+            <id>es-snapshots</id>
+            <name>Expert Systems Snapshot Repository</name>
+            <url>https://app1.dev.invoiceportal.net/nexus/content/repositories/snapshots</url>
+            <layout>default</layout>
+        </snapshotRepository>
     </distributionManagement>
 
 </project>

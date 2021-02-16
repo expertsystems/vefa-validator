@@ -15,9 +15,9 @@
 
     <scm>
         <tag>HEAD</tag>
-        <url>https://github.com/anskaffelser/vefa-validator</url>
-        <connection>scm:git:https://github.com/anskaffelser/vefa-validator.git</connection>
-        <developerConnection>scm:git:git@github.com:anskaffelser/vefa-validator.git</developerConnection>
+        <url>https://github.com/expertsystems/validator</url>
+        <connection>scm:git:git@github.com:expertsystems/validator.git</connection>
+        <developerConnection>scm:git:git@github.com:expertsystems/validator.git</developerConnection>
     </scm>
 
     <issueManagement>

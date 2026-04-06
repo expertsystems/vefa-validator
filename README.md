@@ -1,3 +1,9 @@
+> **Fork notice:** This is a fork of [anskaffelser/vefa-validator](https://github.com/anskaffelser/vefa-validator),
+> maintained by [Expert Systems](https://github.com/expertsystems).
+> It may contain changes not present in the upstream project.
+
+---
+
 [![Maven Central](https://img.shields.io/maven-central/v/no.difi.vefa/validator-parent.svg)](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22no.difi.vefa%22%20AND%20validator)
 [![Docker](https://img.shields.io/docker/pulls/difi/vefa-validator.svg)](https://hub.docker.com/r/difi/vefa-validator/)
 
